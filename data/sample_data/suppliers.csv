@@ -1,0 +1,5 @@
+supplier_id,supplier_name,lead_time_days,moq,contact_info
+SUP-001,Kanchi Handloom Weavers Co-op,10,5,orders@kanchiweavers.example
+SUP-002,Coimbatore Cotton Mills Collective,5,15,supply@kovaimills.example
+SUP-003,Surat Wholesale Silk & Georgette,7,10,dispatch@suratsarees.example
+SUP-004,Varanasi Heritage Looms,14,4,trade@varanasilooms.example

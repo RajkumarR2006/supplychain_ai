@@ -1,0 +1,7 @@
+agent
+api
+app
+data
+database
+forecasting
+inventory

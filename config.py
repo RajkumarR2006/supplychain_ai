@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     app_name: str = "SareeSense AI"
     environment: str = "development"
     database_url: str = (
-        "postgresql+psycopg://sareesense:sareesense_pass@localhost:5432/sareesense_db"
+        "postgresql+psycopg://sareesense:sareesense_pass@localhost:5433/sareesense_db"
     )
     gemini_api_key: str = ""
     llm_model: str = "gemini-2.5-flash"

@@ -29,6 +29,9 @@ dev = [
     "ruff>=0.8.0",
 ]
 
+[tool.setuptools.packages.find]
+include = ["data*", "database*", "forecasting*", "inventory*", "agent*", "api*", "app*"]
+
 [tool.ruff]
 line-length = 100
 target-version = "py311"

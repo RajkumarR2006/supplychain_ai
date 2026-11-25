@@ -1,0 +1,13 @@
+product_id,product_name,category,current_stock,unit_cost,selling_price,supplier_id
+SKU-101,Kanjivaram Bridal Zari Silk,Silk,8,6500.0,9200.0,SUP-001
+SKU-102,Kanchi Korvai Temple Border Silk,Silk,4,4800.0,6900.0,SUP-001
+SKU-103,Soft Silk Pastel Festive Saree,Silk,14,3200.0,4600.0,SUP-001
+SKU-104,Chettinad Pure Cotton Daily Wear,Cotton,42,650.0,990.0,SUP-002
+SKU-105,Negamam Handloom Cotton Saree,Cotton,12,850.0,1290.0,SUP-002
+SKU-106,Sungudi Tie-Dye Cotton Saree,Cotton,55,550.0,850.0,SUP-002
+SKU-107,Floral Printed Daily Georgette,Georgette,18,750.0,1150.0,SUP-003
+SKU-108,Embroidered Party Georgette,Georgette,9,1400.0,2100.0,SUP-003
+SKU-109,Banarasi Organza Tissue Saree,Silk,6,3800.0,5400.0,SUP-004
+SKU-110,Banarasi Katran Brocade Silk,Silk,15,5200.0,7500.0,SUP-004
+SKU-111,Heavy Velvet Stone-Work Saree,Designer,34,4200.0,6100.0,SUP-003
+SKU-112,Neon Synthetic Sequence Saree,Georgette,48,900.0,1350.0,SUP-003
