@@ -6,7 +6,10 @@ from uuid import uuid4
 from fastapi import Depends, FastAPI, File, HTTPException, Query, UploadFile
 from sqlalchemy.orm import Session
 
+from agent.assistant import run_business_assistant
 from api.schemas import (
+    AssistantChatRequest,
+    AssistantChatResponse,
     HealthResponse,
     PODraftCreateRequest,
     PODraftResponse,
@@ -210,3 +213,20 @@ def review_purchase_order_draft(
         return PODraftResponse.model_validate(reviewed)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+# -----------------------------------------------------------------------------
+# AI Business Assistant Endpoint
+# -----------------------------------------------------------------------------
+@app.post("/assistant/chat", response_model=AssistantChatResponse, tags=["AI Business Assistant"])
+def chat_with_business_assistant(
+    payload: AssistantChatRequest,
+    repo: InventoryRepository = Depends(get_repo),
+) -> AssistantChatResponse:
+    """Query the deterministic tool-calling AI assistant for explanations and PO drafts."""
+    result = run_business_assistant(
+        repo=repo,
+        user_query=payload.query,
+        session_id=payload.session_id,
+    )
+    return AssistantChatResponse(**result)

@@ -51,3 +51,14 @@ class PODraftResponse(BaseModel):
     reviewed_at: datetime | None
 
     model_config = {"from_attributes": True}
+
+
+class AssistantChatRequest(BaseModel):
+    query: str = Field(min_length=2, max_length=2000)
+    session_id: str | None = None
+
+
+class AssistantChatResponse(BaseModel):
+    session_id: str
+    response: str
+    tools_invoked: list[dict]
