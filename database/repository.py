@@ -2,7 +2,10 @@ from datetime import UTC, date, datetime
 
 import pandas as pd
 from sqlalchemy import select
+
+# Replace `from sqlalchemy.dialects.postgresql import insert as pg_insert` with:
 from sqlalchemy.dialects.postgresql import insert as pg_insert
+from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.orm import Session, joinedload
 
 from database.models import (
@@ -24,6 +27,12 @@ class InventoryRepository:
     # -------------------------------------------------------------------------
     # Suppliers & Products (Idempotent Upserts)
     # -------------------------------------------------------------------------
+
+    def _dialect_insert(self, table):
+        if self.db.bind and self.db.bind.dialect.name == "sqlite":
+            return sqlite_insert(table)
+        return pg_insert(table)
+
     def upsert_suppliers(self, suppliers_data: list[dict]) -> int:
         if not suppliers_data:
             return 0

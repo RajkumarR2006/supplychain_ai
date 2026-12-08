@@ -12,4 +12,6 @@ RUN pip install --no-cache-dir -e ".[dev]"
 
 COPY . .
 
-EXPOSE 8000 8501
+EXPOSE 7860 8000
+
+CMD ["sh", "-c", "uvicorn api.main:app --host 0.0.0.0 --port 8000 & streamlit run app/streamlit_app.py --server.port 7860 --server.address 0.0.0.0"]
